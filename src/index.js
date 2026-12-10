@@ -21,6 +21,10 @@ export async function run(
         await removeNote(args[1], storage);
         break;
 
+      case "edit":
+        await editNote(args[1], args.slice(2).join(" "), storage);
+        break;
+
       case "help":
         showHelp();
         break;
@@ -99,6 +103,35 @@ async function removeNote(number, storage) {
   console.log(chalk.green(`Removed: ${removed.text}`));
 }
 
+async function editNote(number, newText, storage) {
+  const trimmedText = newText.trim();
+
+  if (!number || !/^[1-9]\d*$/.test(number)) {
+    console.log(chalk.red("Error: Enter a valid positive note number."));
+    return;
+  }
+
+  if (!trimmedText) {
+    console.log(chalk.red("Error: Please provide replacement text."));
+    return;
+  }
+
+  const notes = await storage.getNotes();
+  const index = Number(number) - 1;
+
+  if (!Number.isSafeInteger(index) || index >= notes.length) {
+    console.log(chalk.red("Error: Note number does not exist."));
+    return;
+  }
+
+  notes[index].text = trimmedText;
+  notes[index].updatedAt = new Date().toISOString();
+
+  await storage.saveNotes(notes);
+
+  console.log(chalk.green("Note updated successfully!"));
+}
+
 function showHelp() {
   console.log(chalk.bold("\nNotes CLI - Help\n"));
 
@@ -106,5 +139,6 @@ function showHelp() {
   console.log('  notes add "Your note"  Add a note');
   console.log("  notes list              View all notes");
   console.log("  notes remove 1          Remove note number 1");
+  console.log('  notes edit 1 "New text" Edit note number 1');
   console.log("  notes help              Show help");
 }
