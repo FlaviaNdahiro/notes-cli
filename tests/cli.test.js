@@ -129,3 +129,17 @@ test("edit reports when a note does not exist", async () => {
 
   assert.match(output, /Note number does not exist/);
 });
+
+// Version command tests
+
+test("version command displays the application version", async () => {
+  const output = await captureOutput(["--version"]);
+
+  assert.equal(output, "1.0.0");
+});
+
+test("short version command displays the application version", async () => {
+  const output = await captureOutput(["-v"]);
+
+  assert.equal(output, "1.0.0");
+});

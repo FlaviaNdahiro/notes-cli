@@ -1,5 +1,6 @@
 import chalk from "chalk";
 import { getNotes, saveNotes } from "./storage.js";
+import packageJson from "../package.json" with { type: "json" };
 
 export async function run(
   args = process.argv.slice(2),
@@ -23,6 +24,11 @@ export async function run(
 
       case "edit":
         await editNote(args[1], args.slice(2).join(" "), storage);
+        break;
+
+      case "--version":
+      case "-v":
+        console.log(packageJson.version);
         break;
 
       case "help":
@@ -140,5 +146,7 @@ function showHelp() {
   console.log("  notes list              View all notes");
   console.log("  notes remove 1          Remove note number 1");
   console.log('  notes edit 1 "New text" Edit note number 1');
+  console.log("  notes --version         Show application version");
+  console.log("  notes -v                Show application version");
   console.log("  notes help              Show help");
 }
