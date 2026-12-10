@@ -1,3 +1,4 @@
+
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -6,7 +7,13 @@ const NOTES_FILE = fileURLToPath(new URL("../notes.json", import.meta.url));
 export async function getNotes(filePath = NOTES_FILE) {
   try {
     const data = await readFile(filePath, "utf-8");
-    return JSON.parse(data);
+    const notes = JSON.parse(data);
+
+    if (!Array.isArray(notes)) {
+      throw new Error("Invalid notes file: expected an array.");
+    }
+
+    return notes;
   } catch (error) {
     if (error.code === "ENOENT") {
       return [];
