@@ -1,7 +1,32 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
-const NOTES_FILE = fileURLToPath(new URL("../notes.json", import.meta.url));
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+
+function getNotesDirectory() {
+  if (process.platform === "win32") {
+    return join(
+      process.env.APPDATA || join(homedir(), "AppData", "Roaming"),
+      "notes-cli",
+    );
+  }
+
+  if (process.platform === "darwin") {
+    return join(
+      homedir(),
+      "Library",
+      "Application Support",
+      "notes-cli",
+    );
+  }
+
+  return join(
+    process.env.XDG_DATA_HOME || join(homedir(), ".local", "share"),
+    "notes-cli",
+  );
+}
+
+const NOTES_FILE = join(getNotesDirectory(), "notes.json");
 
 export async function getNotes(filePath = NOTES_FILE) {
   try {
@@ -23,5 +48,11 @@ export async function getNotes(filePath = NOTES_FILE) {
 }
 
 export async function saveNotes(notes, filePath = NOTES_FILE) {
-  await writeFile(filePath, JSON.stringify(notes, null, 2), "utf-8");
+  await mkdir(dirname(filePath), { recursive: true });
+
+  await writeFile(
+    filePath,
+    JSON.stringify(notes, null, 2),
+    "utf-8",
+  );
 }
