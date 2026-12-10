@@ -7,10 +7,12 @@ A simple command-line application built with Node.js for managing personal notes
 
 - Add new notes.
 - View all saved notes.
+- Edit existing notes.
 - Remove notes by their number.
-- Display helpful error messages.
+- Validate user input and display helpful error messages.
 - Colorful terminal output using Chalk.
 - Store notes locally in a JSON file.
+- Automatically record note update timestamps.
 
 ## Technologies Used
 
@@ -19,6 +21,7 @@ A simple command-line application built with Node.js for managing personal notes
 - Chalk
 - Prettier
 - npm
+- Node.js Test Runner
 
 ## Requirements
 
@@ -71,13 +74,19 @@ List all saved notes:
 notes list
 ```
 
+Edit an existing note:
+
+```bash
+notes edit 1 "Learn advanced JavaScript"
+```
+
 Remove a note by its number:
 
 ```bash
 notes remove 1
 ```
 
-You can also start the application without global registration:
+You can also run the application without global registration:
 
 ```bash
 npm start
@@ -88,12 +97,23 @@ npm start
 | Command | Description |
 |---|---|
 | `npm start` | Start the Notes CLI |
+| `npm test` | Run automated tests |
 | `npm run dev` | Start the CLI in watch mode |
 | `npm run format` | Format source files and package.json |
 | `npm install` | Install project dependencies |
 | `npm ci` | Install exact locked dependencies |
 | `npm audit` | Check for security vulnerabilities |
 | `npm outdated` | Check for outdated dependencies |
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+The project uses the built-in Node.js test runner to test CLI commands and storage functionality.
 
 ## Dependencies
 
