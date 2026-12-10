@@ -1,0 +1,32 @@
+{
+  "name": "notes-cli",
+  "version": "1.0.0",
+  "description": "A simple command-line application for managing notes",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "notes": "./bin/notes.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "notes",
+    "cli",
+    "nodejs"
+  ],
+  "author": "Flavia Ndahiro",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "chalk": "^6.0.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
