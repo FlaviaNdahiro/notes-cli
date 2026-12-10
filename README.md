@@ -1,7 +1,7 @@
 
 # Notes CLI
 
-A simple command-line application built with Node.js for managing personal notes.
+A simple command-line application built with Node.js for managing personal notes directly from your terminal.
 
 ## Features
 
@@ -13,15 +13,7 @@ A simple command-line application built with Node.js for managing personal notes
 - Colorful terminal output using Chalk.
 - Store notes locally in a JSON file.
 - Automatically record note update timestamps.
-
-## Technologies Used
-
-- Node.js
-- JavaScript (ES Modules)
-- Chalk
-- Prettier
-- npm
-- Node.js Test Runner
+- Cross-platform storage for Windows, macOS, and Linux.
 
 ## Requirements
 
@@ -30,29 +22,13 @@ A simple command-line application built with Node.js for managing personal notes
 
 ## Installation
 
-Clone the repository:
+Install Notes CLI globally using npm:
 
 ```bash
-git clone https://github.com/FlaviaNdahiro/notes-cli.git
+npm install -g @flavia_1/notes-cli
 ```
 
-Navigate into the project directory:
-
-```bash
-cd notes-cli
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Register the CLI globally:
-
-```bash
-npm link
-```
+After installation, use the `notes` command from your terminal.
 
 ## Usage
 
@@ -86,10 +62,31 @@ Remove a note by its number:
 notes remove 1
 ```
 
-You can also run the application without global registration:
+## Data Storage
+
+Notes are stored locally in a JSON file in your operating system's application data directory.
+
+- **Windows:** `%APPDATA%\notes-cli\notes.json`
+- **macOS:** `~/Library/Application Support/notes-cli/notes.json`
+- **Linux:** `$XDG_DATA_HOME/notes-cli/notes.json` or `~/.local/share/notes-cli/notes.json`
+
+Your notes remain on your computer and are not uploaded to GitHub.
+
+## Development Setup
+
+To contribute or run the project locally, clone the repository:
 
 ```bash
-npm start
+git clone https://github.com/FlaviaNdahiro/notes-cli.git
+cd notes-cli
+npm install
+npm link
+```
+
+Run the application:
+
+```bash
+notes help
 ```
 
 ## Available npm Scripts
@@ -100,10 +97,6 @@ npm start
 | `npm test` | Run automated tests |
 | `npm run dev` | Start the CLI in watch mode |
 | `npm run format` | Format source files and package.json |
-| `npm install` | Install project dependencies |
-| `npm ci` | Install exact locked dependencies |
-| `npm audit` | Check for security vulnerabilities |
-| `npm outdated` | Check for outdated dependencies |
 
 ## Testing
 
@@ -113,33 +106,19 @@ Run the automated test suite:
 npm test
 ```
 
-The project uses the built-in Node.js test runner to test CLI commands and storage functionality.
+The project uses the built-in Node.js test runner.
 
-## Dependencies
+## Technologies Used
 
-### Production Dependency
+- Node.js
+- JavaScript (ES Modules)
+- Chalk
+- Prettier
+- npm
 
-- **Chalk:** Adds colored terminal output for success messages, errors, and hints.
+## License
 
-### Development Dependency
-
-- **Prettier:** Formats the project's source code.
-
-## Data Storage
-
-Notes are stored locally in a `notes.json` file in the project root directory.
-
-The `notes.json` file is included in `.gitignore` to prevent personal notes from being uploaded to GitHub.
-
-## Semantic Versioning
-
-This project uses the Semantic Versioning format:
-
-`MAJOR.MINOR.PATCH`
-
-- **MAJOR:** Breaking changes.
-- **MINOR:** New backward-compatible features.
-- **PATCH:** Backward-compatible bug fixes.
+MIT License.
 
 ## Author
 

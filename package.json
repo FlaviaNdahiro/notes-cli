@@ -1,5 +1,6 @@
+
 {
-  "name": "notes-cli",
+  "name": "@flavia_1/notes-cli",
   "version": "1.0.0",
   "description": "A simple command-line application for managing notes",
   "type": "module",
@@ -7,6 +8,12 @@
   "bin": {
     "notes": "./bin/notes.js"
   },
+  "files": [
+  "bin/",
+  "src/",
+  "README.md",
+  "LICENSE"
+],
   "scripts": {
     "start": "node bin/notes.js",
     "dev": "node --watch bin/notes.js",
@@ -26,7 +33,9 @@
   "dependencies": {
     "chalk": "^6.0.1"
   },
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "prettier": "^3.10.2"
   }
