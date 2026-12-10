@@ -3,9 +3,9 @@ import { fileURLToPath } from "node:url";
 
 const NOTES_FILE = fileURLToPath(new URL("../notes.json", import.meta.url));
 
-export async function getNotes() {
+export async function getNotes(filePath = NOTES_FILE) {
   try {
-    const data = await readFile(NOTES_FILE, "utf-8");
+    const data = await readFile(filePath, "utf-8");
     return JSON.parse(data);
   } catch (error) {
     if (error.code === "ENOENT") {
@@ -16,6 +16,6 @@ export async function getNotes() {
   }
 }
 
-export async function saveNotes(notes) {
-  await writeFile(NOTES_FILE, JSON.stringify(notes, null, 2), "utf-8");
+export async function saveNotes(notes, filePath = NOTES_FILE) {
+  await writeFile(filePath, JSON.stringify(notes, null, 2), "utf-8");
 }

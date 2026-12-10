@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node bin/notes.js",
     "dev": "node --watch bin/notes.js",
-    "format": "prettier --write \"src/**/*.js\" \"package.json\""
+    "test": "node --test",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"package.json\""
   },
   "keywords": [
     "notes",
